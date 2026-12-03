@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waziri Chat</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #38bdf8;
+  margin-top: 40px;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#messages {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.message {
+  background: #334155;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Waziri Chat</h1>
+<p>Welcome to Waziri Chat</p>
+
+<input id="name" type="text"
+placeholder="Enter your name">
+
+<input id="message" type="text"
+placeholder="Write your message">
+
+<button onclick="sendMessage()">
+Send Message
+</button>
+
+<div id="messages"></div>
+
+</div>
+
+<script>
+function sendMessage() {
+
+let name = document.getElementById("name").value.trim();
+let message = document.getElementById("message").value.trim();
+
+if (name === "" || message === "") {
+alert("Please enter your name and message");
+return;
+}
+
+let chat = document.createElement("div");
+chat.className = "message";
+chat.textContent = name + ": " + message;
+
+document.getElementById("messages").appendChild(chat);
+
+document.getElementById("message").value = "";
+
+}
+</script>
+
+</body>
+</html>
